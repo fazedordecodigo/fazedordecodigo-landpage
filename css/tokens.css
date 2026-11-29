@@ -1,5 +1,9 @@
 /* ─── tokens · Fazedor de Código ─────────────────────────────────── */
 :root {
+  --dark-bg: #0a0c0b;
+  --dark-fg: #eff1e9;
+  --dark-accent: #c1fa4c;
+  --partner-plate: #eef0e7;
   --bg:      #f3f5ed;
   --surface: #ffffff;
   --fg:      #172019;
@@ -36,7 +40,12 @@
   --fs-lead: 18px;
   --fs-body: 16px;
   --fs-meta: 13px;
+  --fs-small: 15px;
+  --fs-caption: 12px;
+  --fs-code: 11px;
+  --fs-fine: 10px;
 
+  --gap-2xs: 4px;
   --gap-xs: 8px;
   --gap-sm: 12px;
   --gap-md: 20px;
@@ -59,6 +68,11 @@
   --shadow-raise: 0 2px 4px color-mix(in oklab, #111111 10%, transparent),
                   0 8px 20px color-mix(in oklab, #111111 10%, transparent);
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
+  --glow-mascot: drop-shadow(-12px 0 14px color-mix(in srgb, var(--neon) 9%, transparent)) drop-shadow(12px 0 16px color-mix(in srgb, var(--pink) 13%, transparent));
+  --glow-mascot-hover: drop-shadow(-8px 0 18px color-mix(in srgb, var(--neon) 25%, transparent)) drop-shadow(8px 0 20px color-mix(in srgb, var(--pink) 19%, transparent));
+  --shadow-terminal: 0 0 80px #0008;
+  --terminal-backdrop: #000b;
+  --shadow-toast: 0 12px 50px #0006;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   color-scheme: light;
 }
@@ -66,10 +80,10 @@
 /* ─── tema escuro: par documentado, derivações recomputam ───────── */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg:         #0a0c0b;
-  --fg:         #eff1e9;
+  --bg:         var(--dark-bg);
+  --fg:         var(--dark-fg);
   --surface:    #111510;
-  --accent:     #c1fa4c;
+  --accent:     var(--dark-accent);
   --pink:       #ec83c1;
   --accent-ink: var(--accent);
   --on-accent:  #10150a;

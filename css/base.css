@@ -63,7 +63,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 [hidden] { display: none !important; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 .section-index { color: var(--accent); margin-right: 12px; }
-.text-link { display: inline-block; margin-top: 24px; font-family: var(--font-mono); font-size: 13px; color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+.text-link { display: inline-block; margin-top: calc(var(--gap-sm) * 2); font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
 .section-head .lead { margin-top: 22px; }
 .icon-button { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--border); color: var(--fg); background: transparent; border-radius: var(--radius-sm); flex: none; }
 .icon-button:hover { border-color: var(--accent); color: var(--accent); }

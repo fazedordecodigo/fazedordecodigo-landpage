@@ -46,9 +46,9 @@
 
 /* rodapé é fronteira de contexto: par escuro fixo nos dois temas */
 .pagefoot {
-  --bg: #0a0c0b;
-  --fg: #eff1e9;
-  --accent: #c1fa4c;
+  --bg: var(--dark-bg);
+  --fg: var(--dark-fg);
+  --accent: var(--dark-accent);
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
   background: var(--bg); color: var(--fg);
   padding-block: var(--gap-xl) var(--gap-lg);
