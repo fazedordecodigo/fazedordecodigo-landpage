@@ -45,31 +45,32 @@
   }
 
   function syncMotion(paused: boolean): void {
-    page.dataset.motion = paused ? "paused" : "running";
+    const systemReduced = reducedMotion.matches;
+    const effectivelyPaused = systemReduced || paused;
+    page.dataset.motion = effectivelyPaused ? "paused" : "running";
     if (!motionButton) return;
-    const label = paused ? "Retomar animações" : "Pausar animações";
-    motionButton.setAttribute("aria-pressed", String(paused));
+    const label = systemReduced ? "Animações desativadas pela preferência do sistema" : (paused ? "Retomar animações" : "Pausar animações");
+    motionButton.disabled = systemReduced;
+    motionButton.setAttribute("aria-pressed", String(effectivelyPaused));
     motionButton.setAttribute("aria-label", label);
     motionButton.title = label;
     const icon = motionButton.firstElementChild;
-    if (icon) icon.textContent = paused ? "▷" : "Ⅱ";
+    if (icon) icon.textContent = effectivelyPaused ? "▷" : "Ⅱ";
   }
 
   let motionPreference: string | null = null;
   try { motionPreference = localStorage.getItem("fz:motion"); } catch { /* Storage may be unavailable. */ }
-  syncMotion(reducedMotion.matches || motionPreference === "paused");
+  let userPausedMotion = motionPreference === "paused";
+  syncMotion(userPausedMotion);
   if (motionButton) {
     motionButton.hidden = false;
     motionButton.addEventListener("click", () => {
-      const paused = page.dataset.motion !== "paused";
-      syncMotion(paused);
-      try { localStorage.setItem("fz:motion", paused ? "paused" : "running"); } catch { /* Optional preference. */ }
-      if (!paused && reducedMotion.matches) notify("Sua preferência por movimento reduzido continua sendo respeitada.");
+      userPausedMotion = !userPausedMotion;
+      syncMotion(userPausedMotion);
+      try { localStorage.setItem("fz:motion", userPausedMotion ? "paused" : "running"); } catch { /* Optional preference. */ }
     });
   }
-  reducedMotion.addEventListener("change", (event) => {
-    if (event.matches) syncMotion(true);
-  });
+  reducedMotion.addEventListener("change", () => syncMotion(userPausedMotion));
 
   if (terminal && typeof terminal.showModal === "function") {
     document.querySelectorAll<HTMLButtonElement>("[data-terminal-open]").forEach((button) => {
@@ -77,6 +78,19 @@
       button.addEventListener("click", openTerminal);
     });
     document.querySelector("[data-terminal-close]")?.addEventListener("click", () => terminal.close());
+    terminal.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab") return;
+      const controls = terminal.querySelectorAll<HTMLElement>("button:not([disabled]), input:not([disabled])");
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    });
     terminal.addEventListener("click", (event) => {
       if (event.target !== terminal) return;
       const bounds = terminal.getBoundingClientRect();

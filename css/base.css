@@ -67,6 +67,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .section-head .lead { margin-top: 22px; }
 .icon-button { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--border); color: var(--fg); background: transparent; border-radius: var(--radius-sm); flex: none; }
 .icon-button:hover { border-color: var(--accent); color: var(--accent); }
+.icon-button:disabled { opacity: .5; cursor: default; border-color: var(--border); color: var(--muted); }
 body:has(.terminal[open]) { overflow: hidden; }
 [data-motion="paused"] *, [data-motion="paused"] *::before, [data-motion="paused"] *::after { animation-play-state: paused !important; scroll-behavior: auto !important; transition: none !important; }
 [data-motion="paused"] { scroll-behavior: auto; }
