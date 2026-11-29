@@ -17,6 +17,7 @@
 .wrap { flex-wrap: wrap; }
 .text-accent { color: var(--accent); }
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-lg); }
+.grid-2 > *, .contato-split > *, .field { min-width: 0; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-md); }
 @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 920px) {
