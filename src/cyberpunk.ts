@@ -159,7 +159,9 @@
     const target = event.target;
     if (event.ctrlKey || event.metaKey || event.altKey || terminal?.open ||
         (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select")))) return;
-    if (event.key === "~" || event.key === "`") {
+    // On ABNT2 the tilde key starts composition and reports Dead / Quote.
+    const deadTerminalKey = event.key === "Dead" && (event.code === "Quote" || event.code === "Backquote");
+    if (event.key === "~" || event.key === "`" || deadTerminalKey) {
       event.preventDefault();
       openTerminal();
       return;
