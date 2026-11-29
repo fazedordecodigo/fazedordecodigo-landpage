@@ -126,11 +126,15 @@
                 break;
             case "encontros":
             case "materiais":
-            case "contato":
+            case "contato": {
                 terminal?.close();
                 window.location.hash = command;
-                document.getElementById(command)?.querySelector("a, input, button")?.focus({ preventScroll: true });
+                const destination = document.getElementById(command);
+                // A repeated hash assignment does not navigate after the visitor scrolls away.
+                destination?.scrollIntoView({ block: "start" });
+                destination?.querySelector(command === "contato" ? "#cf-name" : "a[href], button:not([disabled])")?.focus({ preventScroll: true });
                 break;
+            }
             case "capivara":
                 writeLine("   /)_/)\n  ( •_•)  < café, código e calma.\n  / >⌨\nEASTER EGG DESBLOQUEADO: você agora faz parte da sociedade secreta das capivaras. Nosso segredo? Aprender fazendo.");
                 break;
