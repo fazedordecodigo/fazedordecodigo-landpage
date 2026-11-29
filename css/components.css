@@ -8,7 +8,7 @@
 }
 .topnav-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 19px; gap: var(--gap-md); }
 .topnav .logo { display: inline-flex; align-items: center; }
-/* no escuro o lockup horizontal vai sobre placa de papel, como no rodapé */
+/* A marca acompanha o terminal sem placa de fundo. */
 [data-theme="dark"] .topnav .logo {
   background: transparent;
 }
