@@ -1,43 +1,52 @@
 /* ─── chrome: nav + footer ──────────────────────────────────────── */
 .topnav {
   position: sticky; top: 0; z-index: 10;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
-.topnav-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; gap: var(--gap-md); }
+.topnav-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 19px; gap: var(--gap-md); }
 .topnav .logo { display: inline-flex; align-items: center; }
 /* no escuro o lockup horizontal vai sobre placa de papel, como no rodapé */
 [data-theme="dark"] .topnav .logo {
-  background: var(--plate);
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  margin-block: -4px;
+  background: transparent;
 }
-.topnav nav { display: flex; gap: var(--gap-lg); }
+.logo { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.brand-mark { font-family: var(--font-mono); font-size: 38px; letter-spacing: -8px; line-height: 1; padding-right: 7px; }
+.brand-mark > span { color: var(--accent); }
+.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 1.1; letter-spacing: 0.015em; }
+.brand-name > span { display: block; }
+.topnav nav { display: flex; gap: 20px; }
 .topnav nav a {
-  font-size: 14px; color: var(--muted);
+  font-size: 12px; color: var(--muted);
   padding: 10px 4px;
   transition: color 120ms var(--ease-out);
 }
 .topnav nav a:hover { color: var(--fg); }
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
   .topnav-inner { flex-wrap: wrap; }
   .topnav nav { order: 3; width: 100%; gap: var(--gap-md); overflow-x: auto; scrollbar-width: none; }
   .topnav nav::-webkit-scrollbar { display: none; }
   .topnav nav a { flex: none; white-space: nowrap; padding-block: 12px; }
 }
 @media (max-width: 560px) {
+  .topnav .brand-name { font-size: 12px; }
+  .topnav .brand-mark { font-size: 30px; }
+  .topnav-inner { gap: 12px; padding-block: 14px; }
+  .topnav .row-sm { gap: 8px; }
+  .nav-cta-label { display: none; }
   .topnav .logo img { width: auto; height: 22px; }
-  .topnav .btn { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+  .topnav .btn { min-height: 40px; padding: 8px 12px; font-size: 14px; }
   .topnav nav { gap: var(--gap-sm); }
   .topnav nav a { padding-inline: 0; }
 }
 
 /* rodapé é fronteira de contexto: par escuro fixo nos dois temas */
 .pagefoot {
-  --bg: #111111;
-  --fg: #F7F7F5;
+  --bg: #0a0c0b;
+  --fg: #eff1e9;
+  --accent: #c1fa4c;
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--fg);
   background: var(--bg); color: var(--fg);
   padding-block: var(--gap-xl) var(--gap-lg);
@@ -82,7 +91,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 44px;
   padding: 10px 22px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   font-size: 15px;
   font-weight: 600;
@@ -102,8 +111,8 @@
 /* ─── toggle de tema ────────────────────────────────────────────── */
 .theme-toggle {
   display: grid; place-items: center;
-  width: 44px; height: 44px;
-  border-radius: 50%;
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: transparent;
   color: var(--fg);

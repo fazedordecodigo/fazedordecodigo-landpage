@@ -19,6 +19,17 @@ Sem dependências de npm — HTML + CSS estáticos, com o JS de `src/` compilado
 - `css/sections.css` — estilos por seção da página (hero, encontros, steps, materiais, cta)
 - Fontes via Google Fonts (Space Grotesk, Inter, JetBrains Mono)
 
+## Visual cyberpunk e easter eggs
+
+O visual padrão é escuro, com tema claro opcional. O botão de pausa desativa os movimentos e salva a preferência; `prefers-reduced-motion` é respeitado automaticamente.
+
+- **Terminal:** botão “Abrir terminal” no hero ou tecla `~`. Digite `help` para ver os comandos; `Esc` fecha. Também disponível por toque.
+- **Capivara:** clique/toque três vezes na mascote para descobrir seu canal secreto; experimente `capivara` no terminal.
+- **Frequência alternativa:** comando `matrix` ou sequência ↑ ↑ ↓ ↓ ← → ← → B A fora dos campos de formulário. Repita para restaurar.
+- O terminal não executa código nem envia comandos ao servidor. Os links e o conteúdo continuam disponíveis sem JavaScript.
+
+Depois de editar `src/`, gere e inclua o resultado em `js/` com `npx --yes --package typescript@5.9.3 tsc`. O repositório não tem hooks de pre-commit nem dependências de runtime.
+
 ## Como abrir
 
 Servindo localmente (necessário — os CSS são arquivos externos):

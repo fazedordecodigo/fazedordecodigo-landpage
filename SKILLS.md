@@ -24,11 +24,11 @@ This package is a portable **Project Design System** design system for websites,
 
 | Role | Hex |
 | --- | --- |
-| Background | `#fbfaf7` |
-| Foreground | `#1f1d1b` |
-| Accent | `#d66f4d` |
-| Border | `#ddd8d0` |
-| Muted | `#706b65` |
+| Background (default dark) | `#0a0c0b` |
+| Foreground | `#eff1e9` |
+| Accent | `#c1fa4c` |
+| Border | `#2b3328` |
+| Muted | `#9da599` |
 
 ## Tips for better results
 

@@ -7,6 +7,7 @@ function isDark() {
 }
 function syncToggle(button) {
     const dark = isDark();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0a0c0b" : "#f3f5ed");
     button.setAttribute("aria-pressed", String(dark));
     button.setAttribute("aria-label", dark ? "Mudar para tema claro" : "Mudar para tema escuro");
 }
