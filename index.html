@@ -490,7 +490,8 @@
     <form id="terminal-form" autocomplete="off"><label for="terminal-command">fazedor@rede:~$</label><input id="terminal-command" name="command" type="text" maxlength="120" spellcheck="false" autocapitalize="off" placeholder="help" aria-label="Comando do terminal"><button class="icon-button" type="submit" aria-label="Executar comando">↵</button></form>
     <p class="terminal-hint">Dica: a capivara sabe mais do que parece. <kbd>Esc</kbd> para sair.</p>
   </dialog>
-  <p class="network-toast" role="status" aria-live="polite" hidden></p>
+  <p class="network-toast" aria-hidden="true" hidden></p>
+  <p class="sr-only" id="network-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
 
   <script src="js/theme.js" defer></script>
   <script src="js/cyberpunk.js" defer></script>

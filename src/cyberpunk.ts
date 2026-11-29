@@ -6,6 +6,7 @@
   const output = document.querySelector<HTMLElement>(".terminal-output");
   const mascot = document.querySelector<HTMLButtonElement>(".mascot-button");
   const toast = document.querySelector<HTMLElement>(".network-toast");
+  const announcement = document.querySelector<HTMLElement>("#network-announcement");
   const motionButton = document.querySelector<HTMLButtonElement>(".motion-toggle");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
@@ -17,6 +18,7 @@
     if (!toast) return;
     clearTimeout(toastTimer);
     toast.textContent = message;
+    if (announcement) announcement.textContent = message;
     toast.hidden = false;
     toastTimer = setTimeout(() => { toast.hidden = true; }, 6500);
   }
