@@ -132,10 +132,11 @@
             case "contato": {
                 terminal?.close();
                 window.location.hash = command;
-                const destination = document.getElementById(command);
+                const destination = document.getElementById(command === "contato" ? "cf-name" : command);
                 // A repeated hash assignment does not navigate after the visitor scrolls away.
-                destination?.scrollIntoView({ block: "start" });
-                destination?.querySelector(command === "contato" ? "#cf-name" : "a[href], button:not([disabled])")?.focus({ preventScroll: true });
+                destination?.scrollIntoView({ block: command === "contato" ? "center" : "start" });
+                const focusTarget = command === "contato" ? destination : destination?.querySelector("a[href], button:not([disabled])");
+                focusTarget?.focus({ preventScroll: true });
                 break;
             }
             case "capivara":
