@@ -23,7 +23,7 @@ Sem dependências de npm — HTML + CSS estáticos, com o JS de `src/` compilado
 
 O visual padrão é escuro, com tema claro opcional. O botão de pausa desativa os movimentos e salva a preferência; `prefers-reduced-motion` é respeitado automaticamente.
 
-- **Terminal:** botão “Abrir terminal” no hero ou tecla `~`. Digite `help` para ver os comandos; `Esc` fecha. Também disponível por toque.
+- **Terminal:** botão “Abrir terminal” no hero ou tecla `F2` (inclusive no ABNT2). Digite `help` para ver os comandos; `Esc` fecha. Também disponível por toque; `~` e crase continuam funcionando nos teclados que geram esses caracteres diretamente, sem capturar teclas mortas de acentuação.
 - **Capivara:** clique/toque três vezes na mascote para descobrir seu canal secreto; experimente `capivara` no terminal.
 - **Frequência alternativa:** comando `matrix` ou sequência ↑ ↑ ↓ ↓ ← → ← → B A fora dos campos de formulário. Repita para restaurar.
 - O terminal não executa código nem envia comandos ao servidor. Os links e o conteúdo continuam disponíveis sem JavaScript.

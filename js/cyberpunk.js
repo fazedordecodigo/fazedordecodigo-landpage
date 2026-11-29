@@ -175,9 +175,8 @@
         if (event.ctrlKey || event.metaKey || event.altKey || terminal?.open ||
             (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))))
             return;
-        // On ABNT2 the tilde key starts composition and reports Dead / Quote.
-        const deadTerminalKey = event.key === "Dead" && (event.code === "Quote" || event.code === "Backquote");
-        if (event.key === "~" || event.key === "`" || deadTerminalKey) {
+        // F2 works across layouts without intercepting dead accents or composition.
+        if (event.key === "F2" || event.key === "~" || event.key === "`") {
             event.preventDefault();
             openTerminal();
             return;
