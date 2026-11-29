@@ -45,6 +45,7 @@
   --gap-2xl: 100px;
   --container: 1320px;
   --gutter: 40px;
+  --target-min: 40px;
   --scroll-offset: 120px;
 
   --radius-sm: 2px;
