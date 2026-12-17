@@ -176,8 +176,8 @@ kbd { font: 11px var(--font-mono); padding: 3px 6px; border: 1px solid var(--bor
   display: flex; flex-wrap: wrap; gap: var(--gap-md);
 }
 .partner {
-  display: grid; place-items: center;
-  height: 96px; padding: 0 var(--gap-lg);
+  display: flex; align-items: center; justify-content: center;
+  height: 96px; padding: var(--gap-xs) var(--gap-lg);
   border: 1px solid var(--border); border-radius: var(--radius-md);
   transition: border-color 120ms var(--ease-out), translate 200ms var(--ease-out);
 }
@@ -189,14 +189,13 @@ kbd { font: 11px var(--font-mono); padding: 3px 6px; border: 1px solid var(--bor
 [data-theme="dark"] .partner-logo-on-light,
 [data-theme="light"] .partner-logo-on-dark { display: none; }
 .partner-fiap img { height: 32px; }
-.partner-spacexsi img { height: 88px; }
-[data-theme="light"] .partner-spacexsi img { filter: brightness(0); }
 @media (max-width: 560px) {
   .partner { height: 80px; padding-inline: var(--gap-sm); }
   .partner img { height: 28px; }
   .partner-fiap img { height: 26px; }
-  .partner-spacexsi img { height: 74px; }
 }
+.partner-spacexsi img { height: 100%; object-fit: contain; }
+[data-theme="light"] .partner-spacexsi img { filter: brightness(0); }
 
 /* ─── faq ───────────────────────────────────────────────────────── */
 .faq-list { margin: 0; max-width: 760px; }
