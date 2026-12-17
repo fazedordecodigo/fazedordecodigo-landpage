@@ -45,7 +45,7 @@ python3 -m http.server 8000
 - **Encontros** (`#encontros`) — agenda mensal: Deploy sem medo, Mutirão de portfólios, Clube do rubber duck, Bot da comunidade
 - **Como funciona** (`#como-funciona`) — o ciclo em 3 passos: traga uma ideia, construa em dupla, publique junto
 - **Materiais** (`#materiais`) — guias e projetos da comunidade
-- **Parceiros** (`#parceiros`) — logos dos parceiros (HostGator, FIAP)
+- **Parceiros** (`#parceiros`) — logos e links dos parceiros da comunidade
 - **FAQ** (`#faq`) — perguntas frequentes sobre a comunidade
 - **Contato** (`#contato`) — formulário de contato (Web3Forms + hCaptcha)
 - **CTA** (`#cta`) — chamada para participar

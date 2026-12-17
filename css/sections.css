@@ -188,10 +188,12 @@ kbd { font: 11px var(--font-mono); padding: 3px 6px; border: 1px solid var(--bor
 }
 .partner img { height: 40px; width: auto; }
 .partner-fiap img { height: 32px; }
+.partner-spacexsi img { height: 84px; }
 @media (max-width: 560px) {
-  .partner { height: 80px; padding-inline: var(--gap-md); }
-  .partner img { height: 32px; }
+  .partner { height: 80px; padding-inline: var(--gap-sm); }
+  .partner img { height: 28px; }
   .partner-fiap img { height: 26px; }
+  .partner-spacexsi img { height: 72px; }
 }
 
 /* ─── faq ───────────────────────────────────────────────────────── */
