@@ -185,8 +185,6 @@ kbd { font: 11px var(--font-mono); padding: 3px 6px; border: 1px solid var(--bor
   translate: 0 -2px;
 }
 .partner img { height: 40px; width: auto; }
-[data-theme="dark"] .partner-logo-on-light,
-[data-theme="light"] .partner-logo-on-dark { display: none; }
 .partner-fiap img { height: 32px; }
 @media (max-width: 560px) {
   .partner { height: 80px; padding-inline: var(--gap-sm); }
