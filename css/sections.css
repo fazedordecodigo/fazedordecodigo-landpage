@@ -178,12 +178,11 @@ kbd { font: 11px var(--font-mono); padding: 3px 6px; border: 1px solid var(--bor
 .partner {
   display: flex; align-items: center; justify-content: center;
   height: 96px; padding: var(--gap-xs) var(--gap-lg);
-  border: 1px solid var(--border); border-radius: var(--radius-md);
-  transition: border-color 120ms var(--ease-out), translate 200ms var(--ease-out);
+  border-radius: var(--radius-md);
+  transition: translate 200ms var(--ease-out);
 }
 .partner:hover {
   translate: 0 -2px;
-  border-color: color-mix(in oklab, var(--fg) 40%, var(--bg));
 }
 .partner img { height: 40px; width: auto; }
 [data-theme="dark"] .partner-logo-on-light,
