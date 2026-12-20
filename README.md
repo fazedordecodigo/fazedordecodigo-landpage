@@ -51,12 +51,23 @@ python3 -m http.server 8000
 - **CTA** (`#cta`) — chamada para participar
 - **Footer** — redes sociais (X, LinkedIn, Instagram, Substack, DEV)
 
+## Deploy
+
+O site é publicado no projeto `fazedordecodigo` do Cloudflare Pages (Direct Upload).
+Com Node.js 22, rode `node build.mjs` para compilar o TypeScript e gerar os arquivos públicos em `dist/`.
+
+O workflow `.github/workflows/deploy.yml` faz o build nos pull requests sem publicar.
+Na branch `main`, ele publica via Wrangler nos pushes ou quando disparado manualmente.
+Configure os secrets `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN` no GitHub Actions.
+Restrinja o token à conta do projeto, com a permissão **Cloudflare Pages: Edit**.
+Os domínios personalizados são configurados no Cloudflare Pages, não no repositório.
+
 ## Formulário de contato
 
 O formulário da seção `#contato` usa o serviço [Web3Forms](https://web3forms.com) para enviar as mensagens por e-mail, sem backend próprio. Para ativar:
 
 1. Crie uma access key em https://web3forms.com com o e-mail da comunidade.
-2. No GitHub, em Settings → Secrets and variables → Actions, crie o secret `WEB3FORMS_ACCESS_KEY` com a chave. O workflow de deploy substitui o placeholder `YOUR_WEB3FORMS_ACCESS_KEY` do `index.html` automaticamente no build — o HTML no repositório continua com o placeholder.
+2. No GitHub, em Settings → Secrets and variables → Actions, crie o secret `WEB3FORMS_ACCESS_KEY` com a chave. O build de deploy substitui o placeholder `YOUR_WEB3FORMS_ACCESS_KEY` somente em `dist/index.html` — o HTML no repositório continua com o placeholder.
 3. No painel do Web3Forms, ative o hCaptcha em "Block Spam" — obrigatório para o captcha do formulário ser validado.
 
 Enquanto a access key não estiver configurada, o envio é bloqueado no cliente com a mensagem "Formulário ainda não configurado.". Para testar localmente, substitua o placeholder temporariamente no `index.html` sem commitar.

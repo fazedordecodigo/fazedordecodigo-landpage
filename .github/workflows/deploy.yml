@@ -1,24 +1,21 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare Pages
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,31 +26,15 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install TypeScript
-        run: npm install --no-save typescript@7
-
-      - name: Transpile TypeScript
-        run: npx tsc
-
-      - name: Inject Web3Forms access key
+      - name: Build static site
         env:
-          WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
-        run: |
-          if [ -z "$WEB3FORMS_ACCESS_KEY" ]; then
-            echo "secret ausente, mantendo placeholder"
-            exit 0
-          fi
-          grep -q 'YOUR_WEB3FORMS_ACCESS_KEY' index.html || { echo "placeholder não encontrado em index.html"; exit 1; }
-          sed -i "s/YOUR_WEB3FORMS_ACCESS_KEY/${WEB3FORMS_ACCESS_KEY}/" index.html
+          WEB3FORMS_ACCESS_KEY: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && secrets.WEB3FORMS_ACCESS_KEY || '' }}
+        run: node build.mjs
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy to Cloudflare Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: .
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=fazedordecodigo --branch=main
